@@ -17,15 +17,32 @@ SKIP_FILES = {"index.html"}       # site home
 
 
 def clean_text(raw):
+    """Convert a small HTML heading fragment into normalized plain text.
+
+    Tags are removed with a regular expression, entities are decoded, and
+    runs of whitespace are collapsed. This is intentionally a heading-text
+    helper, not a general-purpose HTML parser.
+    """
     t = re.sub(r"<[^>]+>", "", raw)
     return html.unescape(re.sub(r"\s+", " ", t)).strip()
 
 
 def slugify(text):
+    """Make a deterministic lowercase, ASCII-style anchor slug from text.
+
+    Runs of characters outside ``a-z`` and ``0-9`` become hyphens; an empty
+    result falls back to ``s`` so the caller always receives an anchor value.
+    """
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "s"
 
 
 def add_missing_h3_ids(text):
+    """Add unique slug IDs to ``h3`` elements that do not already have one.
+
+    Existing IDs are preserved. Newly generated IDs are made unique against
+    every ID already present in the input and against earlier additions in
+    this pass. The function returns transformed text; it does not write files.
+    """
     seen = set(re.findall(r'id="([^"]+)"', text))
 
     def repl(m):
@@ -44,6 +61,7 @@ def add_missing_h3_ids(text):
 
 
 def short_label(d):
+    """Map a site directory name to the concise label used in index links."""
     if d.startswith("book"):
         return "Book " + d[4:]
     return {"vol0": "Volume 0", "vol4": "Volume IV", "tables": "Tables",
@@ -52,6 +70,7 @@ def short_label(d):
 
 
 def sort_key(term):
+    """Return a case-insensitive index key, ignoring leading punctuation/digits."""
     k = term.lower()
     k = re.sub(r"^[^a-z]+", "", k)  # ignore leading §, digits, punctuation
     return k or term.lower()
@@ -70,6 +89,12 @@ ARTICLE_RE = re.compile(r"^(a|an|the)\s+", re.IGNORECASE)
 
 
 def keyword_title(term):
+    """Move recognized section labels to a suffix and return display/sort forms.
+
+    Labels such as section numbers, figure numbers, and part numbers are
+    removed from the start of the display title and appended in parentheses.
+    A leading English article is omitted from the display and sort key.
+    """
     m = LABEL_RE.match(term)
     label = m.group(1) if m else ""
     rest = term[m.end():] if m else term
@@ -81,6 +106,13 @@ def keyword_title(term):
 
 
 def main():
+    """Build the series-wide alphabetical heading index.
+
+    Walks content directories containing ``index.html``, adds missing ``h3``
+    anchors in place, collects anchored ``h2``/``h3`` headings, groups them
+    alphabetically, and writes ``index/index.html``. Running this command can
+    therefore modify source content pages as well as the generated index.
+    """
     entries = []  # (term, dir, anchor)
     pages = []
     for dirpath, _, fns in os.walk(ROOT):
