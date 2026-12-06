@@ -1,10 +1,77 @@
 #!/usr/bin/env python3
-"""Faithful NumPy/SciPy port of the 12 Wolfram modules from Wolfram.pdf.
+"""run_modules.py — Modules 1-12 audit port (Wolfram.pdf -> NumPy/SciPy).
 
-Convention: WL 1-based indices in comments; 0-based in code.
-Prints the same association outputs as the WL modules, plus timings.
-Results are also saved to results.json.
+Purpose:
+    Faithful NumPy/SciPy port of the 12 Wolfram Language modules of the
+    Volume I audit. Builds the 16 gamma matrices of the corrected Module 1
+    construction, the chirality projectors and the 128-dim spinor space
+    S+, the charge-conjugation matrix, the 120 so(16) generators, the
+    symmetric-square basis (8256), the Casimir matrix C on that basis, its
+    spectrum, the spectral projectors, and a sample check of the Module 12
+    four-form construction. Prints the same association outputs as the WL
+    modules, plus timings.
+
+Dependencies:
+    numpy, and the Python standard library only (time, json, functools,
+    itertools). Definitions and conventions are internal to this file:
+    WL 1-based indices in comments, 0-based in code. All downstream
+    constructions depend on the Module 1 gamma construction below.
+
+Conventions / corrections relative to the manuscript:
+    This is a faithful port WITH the documented Module 1 correction, not
+    a verbatim execution of the manuscript. In gammaMat, the slots before
+    the Pauli position carry s3, the Pauli matrix sits at its slot, and
+    the slots after it carry the identity (the in-code FIX comment: slots
+    after the Pauli position must be IdentityMatrix[2], not s3, for
+    {Gi, Gj} = 2 delta_ij to hold). Module 6 uses the manuscript's
+    unguarded Sigma definition; see Limitations.
+
+Side effects:
+    WRITES results.json to the hard-coded absolute path
+    /home/hatch/workspace/wolfram/results.json (overwrites). No other
+    files are written and nothing is read from disk. stdout carries the
+    per-module timings and the final JSON dump. No randomness. Memory:
+    the Casimir matrix is 8256 x 8256 float64 (~0.5 GB) plus chunked
+    einsum intermediates over 120 generators; Module 9 is the expensive
+    step.
+
+Verification:
+    Historical run evidence is recorded in the repository appendix
+    (appendix/, appendix-q/) and in modules7_12_replacements.md; those
+    are repository records of past runs, not a run performed by the
+    annotator. The independent re-implementation verify_independent.py
+    and the diagnostics in diag_casimir.py cover the load-bearing claims
+    with fresh code.
+
+Scope / status (label -> the precise claim it attaches to):
+    - Clifford relations, chirality projectors, charge conjugation
+      (Modules 1-5): CHECKED numerically by this script at the stated
+      tolerances (1e-10 / 1e-8).
+    - Casimir spectrum {0:1, 48:1820, 64:6435} (Modules 9-11): computed
+      numerically here (CHECKED). The PROVED status of the spectrum is
+      analytic (B-6, closed 2026-09-24, PROOFS_Casimir.md; recorded in
+      modules7_12_replacements.md), with b6_weyl_check.py as independent
+      exact-rational support. This script is corroboration, not the
+      proof.
+    - Module 12 four-form image claim: this script tests only the first
+      10 of the 1820 quadruples (a sample check). At full scope the
+      manuscript's claim for the naive projected-and-symmetrized
+      construction is REFUTED: the B-1 census over all 1820 four-forms
+      gives the trichotomy 896 zero, 140 in the 48-eigenspace, 784 in
+      the 64-eigenspace, 0 mixed (CHECKED; b1_module12_image_check.py).
+      The separate B-mapped construction is a different claim, recorded
+      as PROVED analytically in modules7_12_replacements.md. The two
+      must not be collapsed into one B-1 label.
+
+Limitations:
+    Module 6's commutation check samples only generators with indices
+    i in 1..4, j in 1..5, and uses the unguarded Sigma (Sigma(i,i) is
+    not zeroed); the all-pairs guarded verification is
+    verify_independent.py, not this script. Spectrum multiplicities are
+    obtained by rounding eigenvalues to 2 decimals. Nothing in this
+    script is an exact-arithmetic proof.
 """
+
 import numpy as np, time, json
 from functools import reduce
 from itertools import permutations, combinations

@@ -1,12 +1,44 @@
 #!/usr/bin/env python3
-"""B-1 worker: apply corrected C' to a slice of forms.
+"""b1_cprime_worker.py — B-1 worker: apply the corrected C' to a slice
+of the 1820 four-forms (parallel leg of b1_module12_image_check.py).
 
-Usage: b1_cprime_worker.py <idx_npy> <out_max_npy> <out_frob_npy>
-Rebuilds gammas/projector/generators/A3/S2 (same construction as
-b1_module12_image_check.py), loads forms, applies
-C'(V) = -(S2 V + V S2T) - 2 sum_g A_g V A_g^T to forms[idx],
-writes per-form entrywise-max and Frobenius residuals of C'(v)-48v.
+Usage:
+    b1_cprime_worker.py <idx_npy> <out_max_npy> <out_frob_npy>
+
+Purpose:
+    Rebuilds the gammas, projector, generators, A3 and S2 exactly as
+    b1_module12_image_check.py does, loads the checkpointed forms,
+    applies C'(V) = -(S2 V + V S2T) - 2 sum_g A_g V A_g^T to the
+    forms whose indices are listed in <idx_npy>, and writes the
+    per-form residuals of C'(v) - 48v (entrywise max and Frobenius)
+    to the two output files. Exists so the census's expensive leg
+    could run as several parallel slice processes whose outputs are
+    merged into the checkpoint residual arrays.
+
+Dependencies:
+    numpy and the standard library; argv paths for input/output. The
+    forms file is read from the hard-coded directory
+    /home/hatch/workspace/wolfram/ (b1_module12_forms.npy), which must
+    have been built by b1_module12_image_check.py first.
+
+Side effects:
+    Writes exactly the two .npy files named on the command line
+    (overwrites). Reads the index file and the forms checkpoint.
+    stdout carries progress ticks.
+
+Scope / status:
+    A compute leg of the B-1 census, not an independent check: its
+    residuals inherit the census's CHECKED status and its REFUTED
+    verdict on the naive Module 12 claim (see
+    b1_module12_image_check.py). The independent leg of B-1 is
+    b1_spotcheck.py, which recomputes from a different formula.
+
+Limitations:
+    No tripwires or asserts beyond the projector shape; correctness
+    rests on the parent script's construction and on the spot-check's
+    cross-validation of merged outputs.
 """
+
 import numpy as np, time, sys
 from functools import reduce
 

@@ -1,18 +1,62 @@
 #!/usr/bin/env python3
-"""Independent verification of the corrected R-Theory Casimir pipeline.
+"""verify_independent.py — independent verification of the corrected
+R-Theory Casimir pipeline.
 
-Fresh implementation written from the definitions (not a re-run of
-run_modules.py / test_casimir2.py):
-  1. gamma matrices rebuilt -> Clifford relations checked
-  2. guarded so(16) generators (S_ii = 0, antisymmetric extension) ->
-     commutation checked on ALL 120-generator pairs
-  3. demonstrates the original Module 6 break: unguarded Sigma(i,i) = I/2
-     fails exactly the 10 diagonal (i,j)=(k,l) cases with violation 1.0
-  4. corrected Casimir C'(M) = -sum_a (A_a^2 M + 2 A_a M A_a^T + M (A_a^T)^2)
-     assembled fresh, then cross-checked entry-by-entry against the literal
-     operator definition on random symmetric matrices
-  5. spectrum of the assembled matrix computed independently
+Purpose:
+    A fresh implementation, written from the definitions (not a re-run
+    of run_modules.py / test_casimir2.py), which:
+      1. rebuilds the gamma matrices and checks the Clifford relations;
+      2. builds the GUARDED so(16) generators (S_ii = 0, antisymmetric
+         extension) and checks the commutation relations on ALL
+         120-generator pairs (7140 pairs);
+      3. exhibits the original Module 6 break: with the unguarded
+         Sigma(i,i) = I/2, exactly the 10 diagonal cases fail, with
+         violation exactly 1.0;
+      4. assembles the corrected Casimir
+         C'(M) = -sum_a (A_a^2 M + 2 A_a M A_a^T + M (A_a^T)^2)
+         fresh, and cross-checks the assembled matrix entry-by-entry
+         against the literal operator definition on random symmetric
+         matrices;
+      5. computes the spectrum of the assembled matrix independently.
+
+Dependencies:
+    numpy and the standard library (time, functools). No other
+    repository file is imported or read; the gamma construction is
+    re-implemented here from the same corrected Module 1 convention
+    (s3 string before the Pauli slot, identity after it).
+
+Side effects:
+    None on disk: no files written or read. stdout only. Randomness is
+    seeded (numpy default_rng(7)), so the cross-check trials are
+    deterministic. Memory: one 8256 x 8256 float64 matrix (~0.5 GB)
+    plus generator stacks.
+
+Verification:
+    The script is itself the verification instrument; its asserts are
+    the pass/fail criteria (Clifford max violation < 1e-9; all-pairs
+    commutation < 1e-8; diagonal-break violation = 1.0 to < 1e-9;
+    definition cross-check < 1e-8; spectrum exactly
+    {0:1, 48:1820, 64:6435}). Historical run outcomes are recorded in
+    the repository appendix; the annotator has not re-run it.
+
+Scope / status:
+    Everything established here is CHECKED (numerical, float64, at the
+    tolerances above) — including the spectrum. The spectrum's PROVED
+    status is analytic and lives elsewhere (B-6, PROOFS_Casimir.md;
+    modules7_12_replacements.md), with b6_weyl_check.py as independent
+    exact-rational support; this script is an independent numerical
+    corroboration with separately written code, which is its value.
+    The Module 6 break exhibited in step 3 is exact by construction
+    (the expected violation 1.0 is analytic; the script confirms the
+    encoding reproduces it).
+
+Limitations:
+    The step-4 cross-check samples 4 random symmetric matrices; it is a
+    strong numerical agreement test, not an entry-by-entry proof for
+    all inputs. Eigenvalue multiplicities come from rounding to 2
+    decimals, as in run_modules.py.
 """
+
 import numpy as np, time
 from functools import reduce
 

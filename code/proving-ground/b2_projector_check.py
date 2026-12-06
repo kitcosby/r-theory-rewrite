@@ -1,17 +1,41 @@
 #!/usr/bin/env python3
-"""B-2: Lagrange projector identities on the corrected Casimir C' (matrix-free).
+"""b2_projector_check.py — B-2: Lagrange projector identities on the
+corrected Casimir C' (matrix-free numerical leg).
 
-Spectrum CHECKED numeric: {0:1, 48:1820, 64:6435} on Sym^2(128) (8256-dim).
-Projectors:
-  p0(M)  = (C'-48)(C'-64)M / 3072
-  p48(M) = C'(64-C')M / 768
-  p64(M) = C'(C'-48)M / 1024
-Tests on >=8 random symmetric matrices M (real and complex):
-  idempotence:  ||p_i(p_i(M)) - p_i(M)||
-  orthogonality: ||p_i(p_j(M))||, i != j
-  completeness:  ||p0+p48+p64 (M) - M||
-Residuals reported as Frobenius norm relative to ||M|| (accept < 1e-6 relative).
+Purpose:
+    Tests the three spectral projectors of C',
+        p0  = (C'-48)(C'-64) / 3072,
+        p48 = C'(64-C') / 768,
+        p64 = C'(C'-48) / 1024,
+    applied matrix-free, on 10 random symmetric matrices (real and
+    complex, seeded): idempotence ||p_i(p_i(M)) - p_i(M)||,
+    orthogonality ||p_i(p_j(M))|| for i != j, and completeness
+    ||p0 + p48 + p64 - M||, each reported as a Frobenius norm relative
+    to ||M|| (accept < 1e-6 relative).
+
+Dependencies:
+    numpy and the standard library. Self-contained generator setup
+    (same construction as diag_casimir.py); corrected Module 1
+    convention; guarded generator set (i<j only).
+
+Side effects:
+    None on disk: no files written or read. stdout only. Randomness
+    seeded (default_rng(20260922)); trials deterministic.
+
+Scope / status:
+    The projector identities themselves are PROVED by polynomial
+    algebra given the B-6 spectrum (Lagrange interpolation on
+    {0, 48, 64}); recorded as such in modules7_12_replacements.md.
+    This script is the CHECKED numerical corroboration of that proof
+    on sampled inputs — it is not the proof, and its sampling does
+    not add scope to it.
+
+Limitations:
+    10 sampled matrices; relative-residual criterion; float64.
+    Assumes the spectrum has no points outside {0, 48, 64}, which is
+    B-6's content, not re-tested here.
 """
+
 import numpy as np, time
 from functools import reduce
 
