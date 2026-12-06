@@ -9,20 +9,32 @@ established, and how to reproduce the key checks.
 
 - `proving-ground/` — the Casimir / proving-ground computations (NumPy
   re-implementations and independent checks of the 12-module manuscript
-  computation), exactly as run:
-  - `run_modules.py` — faithful NumPy port of the 12 Wolfram modules
-    (the original as-encoded computation, including its breakages)
-  - `test_casimir2.py` — the corrected Casimir operator C′ test
-  - `verify_independent.py` — from-definitions rebuild: Clifford relations
-    on all 120 generators, so(16) commutation on all 7,140 pairs, full
+  computation), exactly as run. Every script carries an annotation
+  docstring in a fixed structure — purpose, dependencies, side effects,
+  verification, scope/status, limitations — and the status labels there
+  are claim-specific (a script can be CHECKED corroboration of a result
+  that is PROVED elsewhere, or the instrument of a REFUTED claim):
+  - `run_modules.py` — faithful NumPy port of the 12 Wolfram modules,
+    with the documented Module 1 correction (identity in the slots
+    after the Pauli position); it retains the manuscript's other
+    encodings, including the unguarded Module 6 Sigma and a 10-sample
+    Module 12 check. Not a verbatim execution of the manuscript.
+  - `test_casimir2.py` — the corrected Casimir operator C′ test (the
+    first corrected build)
+  - `verify_independent.py` — from-definitions rebuild: Clifford
+    relations, so(16) commutation on all 7,140 generator pairs, full
     8,256-dim spectrum {0:1, 48:1820, 64:6435}
   - `diag_casimir.py` — diagnostics for the Casimir anomaly
   - `b1_cprime_worker.py`, `b1_module12_image_check.py`, `b1_spotcheck.py`
-    — the B-1 module-12 image check on the corrected operator
+    — the B-1 module-12 image census on the corrected operator: the
+    manuscript's claim for the naive construction is REFUTED; the
+    census trichotomy (896 zero / 140 pure-48 / 784 pure-64) is CHECKED
   - `b2_projector_check.py` — B-2 Lagrange projector identities on C′
+    (identities PROVED given B-6; this script is the numerical leg)
   - `b5_reality_check.py` — B-5: is the 128 half-spin representation real?
   - `b6_weyl_check.py` — B-6 support: exact rational-arithmetic check of
-    the D8 Weyl dimensions and Casimir eigenvalues
+    the D8 Weyl dimensions and Casimir eigenvalues (the B-6 spectrum
+    itself is PROVED analytically in PROOFS_Casimir.md)
   - `modules7_12_replacements.md` — replacement modules 7–12 notes
 - `database/` — the R Theory database tooling:
   - `schema.sql` — the database contract

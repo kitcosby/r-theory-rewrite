@@ -1,16 +1,49 @@
 #!/usr/bin/env python3
-"""Corrected Casimir test.
+"""test_casimir2.py — corrected Casimir test (the first corrected build).
 
-The document's Module 8 formula  M -> sum_a [A_a,[A_a,M]]  is the Casimir
-action only for REAL antisymmetric generators (its Module 6 antiCheck).
-The actual Sigma matrices are anti-Hermitian (complex), for which the
-correct positive-definite Casimir on Sym^2(128) (congruence action
-M -> g M g^T) is:
+Purpose:
+    Builds the corrected Casimir matrix C' explicitly on the
+    symmetric-square basis (8256) and prints its spectrum. The
+    correction: the manuscript's Module 8 formula
+    M -> sum_a [A_a, [A_a, M]] is the Casimir action only for REAL
+    antisymmetric generators; the actual Sigma matrices are
+    anti-Hermitian (complex), for which the positive-definite Casimir
+    on Sym^2(128) under the congruence action M -> g M g^T is
+        C'(M) = -sum_a (A_a^2 M + 2 A_a M A_a^T + M (A_a^T)^2).
+    Historical role: this is the build in which the corrected operator
+    first produced the spectrum {0:1, 48:1820, 64:6435}; the assembly
+    pattern (chunked einsum, single-term diagonal handling) is the one
+    later reused by verify_independent.py.
 
-    C'(M) = - sum_a ( A_a^2 M + 2 A_a M A_a^T + M (A_a^T)^2 )
+Dependencies:
+    numpy and the standard library. Self-contained; uses the corrected
+    Module 1 convention (identity in the slots after the Pauli slot).
 
-This script builds C' and checks for eigenvalues {0:1, 48:1820, 64:6435}.
+Side effects:
+    None on disk: no files written or read (json is imported but
+    unused). stdout only. No randomness. Memory: one 8256 x 8256
+    float64 matrix (~0.5 GB) plus chunk intermediates.
+
+Verification:
+    Prints max|imag| and the symmetry error of the assembled matrix,
+    then the distinct eigenvalues with multiplicities (rounded to 2
+    decimals). No asserts; the verdict is read from the printed
+    spectrum. Historical output is recorded in the repository
+    appendix; the annotator has not re-run it.
+
+Scope / status:
+    CHECKED (numerical, float64). The spectrum's PROVED status is
+    analytic (B-6; PROOFS_Casimir.md; modules7_12_replacements.md);
+    this script is the earliest numerical corroboration, superseded
+    as an instrument by verify_independent.py's fresh assembly plus
+    literal-definition cross-check.
+
+Limitations:
+    Spectrum only: no projector identities (B-2), no four-form image
+    question (B-1), no centrality or reality statements. Rounding to
+    2 decimals is the multiplicity mechanism, as elsewhere.
 """
+
 import numpy as np, time, json
 from functools import reduce
 

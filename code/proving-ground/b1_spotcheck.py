@@ -1,11 +1,42 @@
 #!/usr/bin/env python3
-"""B-1 spot-check (independent): attribute the worst forms' eigenspace content.
+"""b1_spotcheck.py — B-1 spot-check (independent): attribute the worst
+forms' eigenspace content.
 
-For the top-K worst forms (by merged residuals), recompute C'(v) from scratch
-and test whether D = C'(v) - 48v is explained by a pure 64-eigenspace
-component, i.e. C'(v) = 64 v (residual ~0), or a mixture. Also cross-checks
-the parallel workers' residual numbers via an independent recomputation.
+Purpose:
+    For the top-K forms by merged worker residuals (K from argv,
+    default 5), recomputes C'(v) from scratch using the INDEPENDENT
+    rho-composition definition
+        C'(M) = -sum_a rho(A_a)(rho(A_a)(M)),
+        rho(A)M = A M + M A^T,
+    and tests which eigenvalue explains each worst form:
+    ||C'v - 48v||, ||C'v - 64v||, and ||C'v|| side by side. This is
+    the cross-check that attributes the large residuals to a pure
+    64-eigenspace component (C'(v) = 64v) rather than to worker error
+    or a 48/64 mixture, and it validates the parallel workers'
+    residual numbers by independent recomputation.
+
+Dependencies:
+    numpy and the standard library. Reads the B-1 checkpoint files
+    from the hard-coded directory /home/hatch/workspace/wolfram/
+    (b1_module12_forms.npy, b1_module12_resid_max.npy,
+    b1_module12_resid_frob.npy); asserts the merged residuals are
+    complete (all >= 0) before proceeding.
+
+Side effects:
+    None on disk: no files written. stdout only. No randomness.
+
+Scope / status:
+    CHECKED (numerical, independent formula). Together with
+    b1_module12_image_check.py it closes B-1's numerical leg: the
+    naive Module 12 claim REFUTED, the trichotomy 896 zero / 140
+    pure-48 / 784 pure-64 / 0 mixed CHECKED.
+
+Limitations:
+    Examines only the top-K worst forms, by design; the full-census
+    numbers come from the parent script and its workers. Float64
+    throughout.
 """
+
 import numpy as np, sys
 from functools import reduce
 
