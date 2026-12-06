@@ -1,5 +1,50 @@
 #!/usr/bin/env python3
-"""Diagnostics for the Casimir anomaly: verify the representation and centrality."""
+"""diag_casimir.py — diagnostics for the Casimir anomaly: representation
+invariance, commutators, and centrality sampling.
+
+Purpose:
+    Three targeted diagnostics around the corrected Casimir operator:
+      1. S+ invariance: max ||PiMinus Gi Gj PiPlus|| over all i<j —
+         the odd (chirality-flip) subspace is invariant under every
+         two-gamma product;
+      2. so(16) commutators for ALL distinct generator pairs, using
+         the UNGUARDED Sigma convention (Sget(i,i) = I/2, the Wolfram
+         definition) while skipping the identical-pair cases
+         (i,j) == (k,l) where the diagonal artifact sits;
+      3. centrality of C' (matrix-free): for random symmetric M and a
+         random generator B, compare C'(B M + M B^T) against
+         B C'(M) + C'(M) B^T on 3 trials.
+
+Dependencies:
+    numpy and the standard library (time, functools). Self-contained:
+    rebuilds the gammas, projectors, and generators internally under
+    the corrected Module 1 convention.
+
+Side effects:
+    None on disk: no files written or read. stdout only. Randomness is
+    seeded (numpy default_rng(0)); the centrality trials are
+    deterministic given the seed.
+
+Verification:
+    The script prints the three maxima; it contains no asserts, so a
+    run's verdict is read from the printed values (near machine
+    precision = pass). Historical outputs are recorded in the
+    repository appendix; the annotator has not re-run it.
+
+Scope / status:
+    All three items are CHECKED (numerical). Item 2's coverage is all
+    distinct generator pairs under the unguarded convention — wider
+    than run_modules.py's Module 6 sample, narrower than a proof, and
+    it deliberately does not re-test the identical-pair diagonal cases
+    whose failure is exhibited in verify_independent.py step 3.
+
+Limitations:
+    Item 3 is numerical SAMPLING on three random complex symmetric
+    matrices: it supports centrality of C' but is not a proof of
+    centrality. Item 1 checks the i<j products only. Nothing here is
+    exact arithmetic.
+"""
+
 import numpy as np, time
 from functools import reduce
 
