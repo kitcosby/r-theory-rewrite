@@ -1,15 +1,41 @@
-"""B-6 support: independent exact check of the D8 Weyl dimensions and
-Casimir eigenvalues used in PROOFS_Casimir.md K-7/K-9.
+"""b6_weyl_check.py — B-6 support: independent EXACT check of the D8
+Weyl dimensions and Casimir eigenvalues used in PROOFS_Casimir.md
+K-7/K-9.
 
-Fresh implementation (Fractions, exact rational arithmetic) of the Weyl
-dimension formula for D8: positive roots e_i +/- e_j (1<=i<j<=8),
-rho = (7,6,5,4,3,2,1,0).  dim V(lam) = prod_{a>0} <lam+rho,a>/<rho,a>.
-Also evaluates <lam, lam+2rho> (the Casimir eigenvalue up to the kappa
-normalization pinned in K-9).
+Purpose:
+    Fresh implementation in exact rational arithmetic (fractions.
+    Fraction) of the Weyl dimension formula for D8: positive roots
+    e_i +/- e_j (1 <= i < j <= 8), rho = (7,6,5,4,3,2,1,0),
+    dim V(lam) = prod_{a>0} <lam+rho, a> / <rho, a>. Also evaluates
+    <lam, lam + 2 rho>, the Casimir eigenvalue up to the kappa
+    normalization pinned in K-9.
+    Expected: dim V(omega_8) = 128, dim V(omega_4) = 1820,
+    dim V(2 omega_8) = 6435; eigenvalues 30 (the pinning value),
+    48, 64.
 
-Expected: dim V(w8)=128, dim V(w4)=1820, dim V(2w8)=6435;
-eigenvalues 30 (pinning), 48, 64.
+Dependencies:
+    Python standard library only (fractions). No numpy, no files,
+    no randomness: the computation is exact and deterministic.
+
+Side effects:
+    None: stdout only.
+
+Scope / status:
+    This script is an exact-arithmetic verification (CHECKED, in
+    exact rational arithmetic — no rounding anywhere) of the
+    dimension and eigenvalue INPUTS to the analytic argument. The
+    B-6 spectrum result itself is PROVED analytically
+    (PROOFS_Casimir.md, closed 2026-09-24; recorded in
+    modules7_12_replacements.md); this check independently
+    re-derives the Weyl-side numbers that proof uses, so an
+    arithmetic slip in K-7/K-9 would be caught here.
+
+Limitations:
+    Verifies the three named weights only, and the eigenvalue
+    pairing only up to the K-9 normalization (kappa), which is
+    pinned analytically, not by this script.
 """
+
 from fractions import Fraction
 
 rho = [7, 6, 5, 4, 3, 2, 1, 0]

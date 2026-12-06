@@ -1,24 +1,69 @@
 #!/usr/bin/env python3
-"""B-5: Reality question — is the 128 (half-spin of so(16)) representation real?
+"""b5_reality_check.py — B-5: is the 128 half-spin representation of
+so(16) real? (Frobenius-Schur, with an exhibited real basis.)
 
-Method (numerical, fresh implementation):
-  1. Build the 120 guarded so(16) generators (same construction as
-     verify_independent.py: gamma matrices -> chiral projection -> S_ij).
-  2. Frobenius-Schur indicator via the invariant bilinear form:
-     find null space of G = sum_a L_a^dagger L_a,  L_a(B) = A_a^T B + B A_a,
-     matrix-free with scipy eigsh. Null dim 1 + symmetric null vector
-     => indicator +1 (real); antisymmetric => -1; no null => 0.
-  3. If real: build the antilinear real structure J (J^2=+1, [J,A_a]=0),
-     extract an explicit real orthonormal basis Q (J-fixed), form
-     U = Q^dagger, and exhibit tildeA_a = U A_a U^dagger real antisymmetric.
-  4. Module-8 consequence: in the real basis check the manuscript's encoded
-     formula R(M) = sum_a[A_a,[A_a,M]] against the corrected congruence
-     Casimir C'(M) = -(S2 M + M S2^T) - 2 sum_a A_a M A_a^T on random real
-     symmetric matrices.
+Purpose:
+    Fresh numerical implementation answering the reality question for
+    the 128-dimensional half-spin representation:
+      1. builds the 120 guarded so(16) generators (same construction
+         as verify_independent.py);
+      2. Frobenius-Schur indicator via the invariant bilinear form:
+         null space of G = sum_a L_a^dagger L_a with
+         L_a(B) = A_a^T B + B A_a, computed matrix-free with scipy
+         eigsh. Null dim 1 with a symmetric null vector => indicator
+         +1 (real); antisymmetric => -1 (quaternionic); no null
+         vector => 0 (complex);
+      3. if real: builds the antilinear real structure J (J^2 = +1,
+         [J, A_a] = 0 for all a), extracts an explicit real
+         orthonormal basis Q of J-fixed vectors, and exhibits the
+         generators in that basis as real antisymmetric matrices;
+      4. Module-8 consequence: in the real basis, checks the
+         manuscript's encoded formula R(M) = sum_a [A_a, [A_a, M]]
+         against the corrected congruence Casimir C'(M) on random
+         real symmetric matrices — they agree up to the overall sign
+         (R = -C'), so the manuscript formula is rehabilitable in the
+         real basis with the sign corrected.
 
-Reference scripts (run_modules.py, verify_independent.py, diag_casimir.py)
-are READ-ONLY sources; this file is new.
+Dependencies:
+    numpy, scipy (sparse.linalg eigsh / LinearOperator), and the
+    standard library. Self-contained construction; the reference
+    scripts named in the original header (run_modules.py,
+    verify_independent.py, diag_casimir.py) are read-only sources,
+    not imports.
+
+Side effects:
+    WRITES two files into the CURRENT WORKING DIRECTORY (relative
+    paths): b5_reality_result.json (always) and b5_real_basis.npy
+    (the exhibited basis U, only on the indicator +1 path).
+    Randomness seeded in three places (default_rng(12345) for the
+    eigsh start vector, 999 for the J checks, 31337 for the Module-8
+    trials); runs are deterministic given the seeds.
+
+Verification:
+    Internal asserts at each stage (Clifford < 1e-9; anti-Hermitian
+    generators < 1e-9; Bbar B = c1 I to < 1e-6 relative with c1 > 0;
+    J^2 and [J, A_a] errors < 1e-8; Q unitarity < 1e-10; real-basis
+    imaginary and antisymmetry errors < 1e-8; Module-8 worst relative
+    residual < 1e-10 over 6 trials). Historical run output is
+    recorded in the repository appendix; the annotator has not
+    re-run it.
+
+Scope / status:
+    CHECKED (numerical, float64, with an iterative eigensolver):
+    indicator +1 determined numerically and a real basis EXHIBITED
+    explicitly, which is stronger than a sampled property — the
+    exhibited basis can be re-verified entry-by-entry — but the
+    determination path (eigsh null-space extraction) is numerical,
+    so the script's own grade is CHECKED, not PROVED.
+
+Limitations:
+    The null-space step depends on eigsh convergence (tol 1e-10,
+    maxiter 2000, k=4 smallest eigenvalues); a failure to converge
+    would present as an unexpected indicator, not as an error. The
+    Module-8 consequence is checked on 6 sampled real symmetric
+    matrices in the exhibited basis.
 """
+
 import numpy as np, time, json
 from functools import reduce
 from scipy.sparse.linalg import LinearOperator, eigsh

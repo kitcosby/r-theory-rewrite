@@ -1,19 +1,70 @@
 #!/usr/bin/env python3
-"""B-1: Module 12 image check on the CORRECTED Casimir operator.
+"""b1_module12_image_check.py — B-1: the Module 12 image census on the
+corrected Casimir operator.
 
-Original M12 (run_modules.py) failed on the wrong encoded Casimir:
-ImageInP1820=false, max_sampleVerify=21.0. Here we rebuild the 1820
-projectToSplus(gamma4(i,j,k,l)) exactly as in run_modules.py M12 and apply
-the corrected C'(M) = -sum_a (A_a^2 M + 2 A_a M A_a^T + M (A_a^T)^2)
-(matrix-free, batched over all 1820 forms), checking C'(v) = 48 v per form.
+Purpose:
+    Settles the manuscript's Module 12 claim at full scope. Rebuilds
+    the 1820 projected-and-symmetrized four-forms
+    projectToSplus(gamma4(i,j,k,l)) exactly as in run_modules.py M12
+    and applies the corrected Casimir
+        C'(M) = -sum_a (A_a^2 M + 2 A_a M A_a^T + M (A_a^T)^2)
+    matrix-free, batched over ALL 1820 forms, recording per form the
+    residual |C'(v) - 48v| (entrywise max and Frobenius). Also reports
+    the zero/nonzero split of the forms and the span rank of the full
+    set and of the nonzero subset.
+    Context: the original M12 run (in run_modules.py, on the wrongly
+    encoded Casimir) reported ImageInP1820 = false with
+    max_sampleVerify = 21.0 over its 10-form sample. This script is
+    the corrected-operator, full-census replacement for that check.
 
-Accept (per breakage-followup-log.md B-1): max over 1820 forms of
-|C'(v) - 48v| reported; CLOSED if < 1e-6 (CHECKED numeric), else
-INCOMPLETE/INVALID with worst cases logged.
+Dependencies:
+    numpy and the standard library. All construction logic is
+    replicated in this file (read-only with respect to the other
+    scripts); guarded generators; corrected Module 1 convention.
 
-Read-only w.r.t. existing scripts: all construction logic replicated here
-under a new name.
+Side effects:
+    EXTENSIVE, by design (resumability): reads and writes checkpoint
+    files under the hard-coded directory /home/hatch/workspace/wolfram/:
+      reads/writes  b1_module12_forms.npy (the 1820 forms),
+                    b1_module12_tripwires.json (symmetrization and
+                    realness tripwires),
+      reads/writes  b1_module12_resid_max.npy and
+                    b1_module12_resid_frob.npy (per-form residuals;
+                    a rerun resumes only unfinished forms),
+      writes        b1_module12_result.json (the result record).
+    A run that finds complete checkpoints performs no recomputation.
+    Memory: the forms array is 1820 x 128 x 128 float64 (~240 MB)
+    plus per-generator batch intermediates.
+
+Verification:
+    Built-in tripwires: the permutation-sum formula for gamma4 is
+    checked against the sorted product on the first 5 quadruples
+    (< 1e-9); symmetrization and realness maxima over all 1820 forms
+    are printed. The acceptance criterion recorded for B-1 was: max
+    over the 1820 forms of |C'(v) - 48v| < 1e-6 closes the claim as
+    CHECKED. That criterion FAILED — see Scope / status. Historical
+    run outputs are recorded in the repository appendix and in
+    modules7_12_replacements.md; the annotator has not re-run it.
+
+Scope / status (two claims, kept distinct — do not collapse):
+    - The manuscript's Module 12 claim (the naive projected-and-
+      symmetrized four-forms all land in the 48-eigenspace): REFUTED
+      by this census.
+    - The census itself: CHECKED (numerical). Of the 1820 forms, 896
+      collapse to zero, 140 are pure 48-eigenvectors, 784 are pure
+      64-eigenvectors, 0 are mixed (the trichotomy; eigenvalue
+      attribution of the worst forms independently cross-checked by
+      b1_spotcheck.py). The separate B-mapped four-form construction
+      is a different claim, recorded as PROVED analytically in
+      modules7_12_replacements.md; it is not tested by this script.
+
+Limitations:
+    Numerical (float64) throughout; eigenvalue attribution is by
+    residual against 48 and 64, not by exact arithmetic. The
+    checkpoint files make reruns stateful: results depend on the
+    checkpoint directory holding the forms this script built.
 """
+
 import numpy as np, time, json
 from functools import reduce
 from itertools import permutations, combinations
