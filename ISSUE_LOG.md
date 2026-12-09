@@ -25,6 +25,13 @@ reports and close only as their criteria state.
 - **Closure criteria:** Top-level README names Books 0–24 and Volumes 0–V,
   lists `book23/`–`book24/` and `vol5/`, and links the live Pages site and
   mirror on the `kitcosby` account.
+- **Status note (2026-12-08):** CLOSED — criteria verified from the tree.
+  `README.md` now heads the series "(Volumes 0–V, Books 0–24)", lists
+  `book23/`–`book24/` (Volume V) and `vol5/` among its supporting
+  material, links the live site as
+  `https://kitcosby.github.io/r-theory-rewrite/`, and names the mirror as
+  `kitcosby/R-Theory`. No README change was needed; this note records the
+  closure the log had not yet captured.
 
 ### DOC-002 — Validation README documents Books 0–19, not Books 20–24
 - **Classification:** Documentation / coverage
@@ -37,6 +44,15 @@ reports and close only as their criteria state.
 - **Closure criteria:** Either validation coverage extends to Books 20–24,
   or `validation/README.md` states plainly that Books 20–24 have no
   published validation scripts yet.
+- **Status note (2026-12-08):** CLOSED under the second criterion —
+  verified from the tree. `validation/` still contains per-book folders
+  only through `book19/` (plus `vol4/`); no coverage was extended.
+  `validation/README.md` now carries a "Coverage boundary (updated
+  2026-11-04)" section stating it is not a complete validation inventory
+  for Books 20–24 and that equivalent coverage is not documented there,
+  and the top-level `README.md` states plainly that Books 20–24 are not
+  represented by the per-book validation folders. This closes the
+  documentation gap only; it does not claim Books 20–24 are validated.
 
 ### DOC-003 — Scanner README describes a book0–book19 sweep; Books 20–24 sit outside it with no published note
 - **Classification:** Infrastructure
@@ -79,6 +95,20 @@ reports and close only as their criteria state.
 - **Closure criteria:** A short published note (README or a `database/`
   companion) states each registry's coverage and generation date and the
   snapshot's counts and date, consistent with the files themselves.
+- **Status note (2026-12-09):** CLOSED — criteria verified from the
+  files themselves and the reconciliation note published in the
+  top-level `README.md` Status section. `status_registry.json`: 195
+  claims, generated 2026-10-01, mirror of `theorem_ledger.md` verdicts
+  (86 book claims — b2 46, b3 27, b4 3, b5 2, b6 8 — plus 109 cross-book
+  `x-` entries). `derivations_registry.json`: generated 2026-09-28;
+  its 86 `claims` keys are exactly the status registry's 86 book-claim
+  ids, mapped to appendix-proofs anchors, plus 39 `results` covering
+  the Appendix P (P-1..P-6) research results. `database/` snapshot (on
+  `main`; excluded from the site-dist snapshot by convention):
+  `database/README.md` dated 2026-11-04, 1,141 theorems / 199 dependency
+  edges / 283 terms, 11 tables. No registry or snapshot file was
+  changed; this note and the README reconciliation record the coverage
+  the log had not yet captured.
 
 ### INF-002 — Book 23 and calibration pages refer to supporting contract/candidate files not present in the public tree
 - **Classification:** Missing artifacts
