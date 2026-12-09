@@ -122,6 +122,15 @@ reports and close only as their criteria state.
 - **Closure criteria:** Each named file is either published in the tree at
   the referenced path (or the reference updated to its published
   location), or the reference is annotated as an unpublished working file.
+- **Status note (2026-12-09):** CLOSED — criteria met by annotation. Both
+  references now carry the annotation "an unpublished working file, not
+  present in this public tree": `book23/index.html` at both mentions of
+  `IMPORT_CONTRACTS_DRAFT.md` (the "Depends on" block and §1), and
+  `research/calibration.html` at its mention of `WITNESS_CANDIDATES.md`.
+  Neither file was published and no reference was repointed; the
+  underlying contract/candidate files remain unpublished working files.
+  (RES-001's separate note that the contract file "remains absent" stays
+  accurate and is unchanged.)
 
 ### RES-001 — Book 23's sector-occupancy input remains asserted, not derived
 - **Classification:** Research
