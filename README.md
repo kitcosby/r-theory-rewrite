@@ -86,6 +86,19 @@ reviewed migration establishes a clear benefit.
   and the Appendix P research results (P-1..P-6) to their derivations.
 - R Theory database snapshot in `database/` refreshed 2026-11-04
   (1,141 theorems, 199 dependency edges, 283 terms).
+- Registry reconciliation (2026-12-09): the three figures above are
+  different records, not competing counts of the same thing.
+  `status_registry.json` (generated 2026-10-01) is the machine mirror of
+  the theorem ledger's structured verdicts: 195 claims — 86 tied to
+  Books 2–6 (Book 2: 46, Book 3: 27, Book 4: 3, Book 5: 2, Book 6: 8)
+  plus 109 cross-book entries with no single book. `derivations_registry.json`
+  (generated 2026-09-28) maps those same 86 book claims to their
+  appendix-proofs anchors and adds 39 Appendix P research results
+  (P-1..P-6); its 86 is the book-claim subset of the 195, not a separate
+  registry count. The `database/` snapshot (on `main`; excluded from the
+  published site snapshot by convention) is a per-table SQL dump of the
+  R Theory database dated 2026-11-04: 1,141 theorems, 199 dependency
+  edges, 283 terms, 11 tables.
 - Site published via GitHub Pages; backup mirror in
   [R-Theory](https://github.com/kitcosby/R-Theory).
 
