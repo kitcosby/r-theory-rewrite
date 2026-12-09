@@ -79,6 +79,20 @@ reports and close only as their criteria state.
 - **Closure criteria:** A short published note (README or a `database/`
   companion) states each registry's coverage and generation date and the
   snapshot's counts and date, consistent with the files themselves.
+- **Status note (2026-12-09):** CLOSED — criteria verified from the
+  files themselves and the reconciliation note published in the
+  top-level `README.md` Status section. `status_registry.json`: 195
+  claims, generated 2026-10-01, mirror of `theorem_ledger.md` verdicts
+  (86 book claims — b2 46, b3 27, b4 3, b5 2, b6 8 — plus 109 cross-book
+  `x-` entries). `derivations_registry.json`: generated 2026-09-28;
+  its 86 `claims` keys are exactly the status registry's 86 book-claim
+  ids, mapped to appendix-proofs anchors, plus 39 `results` covering
+  the Appendix P (P-1..P-6) research results. `database/` snapshot (on
+  `main`; excluded from the site-dist snapshot by convention):
+  `database/README.md` dated 2026-11-04, 1,141 theorems / 199 dependency
+  edges / 283 terms, 11 tables. No registry or snapshot file was
+  changed; this note and the README reconciliation record the coverage
+  the log had not yet captured.
 
 ### INF-002 — Book 23 and calibration pages refer to supporting contract/candidate files not present in the public tree
 - **Classification:** Missing artifacts
