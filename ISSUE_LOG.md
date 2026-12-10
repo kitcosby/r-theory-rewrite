@@ -80,6 +80,19 @@ reports and close only as their criteria state.
   note) records, per prediction, whether the Appendix P results confirm,
   revise, or leave it unchanged — or states that the reconciliation was
   done and where its outcome lives.
+- **Status note (2026-12-10):** Still Open — the closure criteria are
+  not met — but the evidence above is superseded in part, verified from
+  the tree. `research/calibration.html` now carries a "Two-needle
+  equality caveat" section dated 2026-11-05 that references Appendix
+  P-3 and records its consequence for the dial reading (the two-needle
+  product tests support-visible γ content; stable equality does not
+  certify a physically bare Oprop — the same finding recorded under
+  RES-003). So the page no longer lacks any post-2026-09-28 date or any
+  Appendix P reference. What remains missing is the per-prediction
+  reconciliation itself: no published note yet records, for each of
+  CAL-P1–CAL-P6, whether the Appendix P-1..P-6 results confirm, revise,
+  or leave it unchanged. This note records that partial progress only;
+  no prediction's status is changed by it.
 
 ### INF-001 — Database snapshot counts, registry figures, and coverage need a documented reconciliation
 - **Classification:** Data / infrastructure
