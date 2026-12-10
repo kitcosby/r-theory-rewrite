@@ -66,6 +66,19 @@ reports and close only as their criteria state.
 - **Closure criteria:** A published decision, recorded in
   `scanner/README.md`: either the sweep range extends to cover Books
   20–24, or the exclusion is stated as deliberate with its reason.
+- **Status note (2026-12-10):** Evidence refreshed; finding unchanged,
+  DOC-003 stays OPEN. The pointer/log figures in the original evidence
+  are superseded: on `main`, `scanner/pointer.json` now reads
+  `{"next": 6}` and `scanner/scan.log` ends with the book5 sweep of
+  2026-11-11; on `site-dist` (the branch carrying the newer scanner
+  log) the pointer reads `{"next": 7}` and the log ends with the book6
+  sweep of 2026-12-10. Both remain inside the stated book0–book19
+  range. `scanner/README.md` on both branches still describes the
+  sweep as "book0 -> book19, then wraps to book0" with no note
+  addressing Books 20–24, which are present in the tree (`book20/`–
+  `book24/`). The deliberate-exclusion-or-extension decision itself
+  remains Kit's; this note records only that the underlying facts were
+  re-verified from the tree on 2026-12-10.
 
 ### DOC-004 — Research index / calibration pages lag behind later Appendix P results
 - **Classification:** Documentation consistency
