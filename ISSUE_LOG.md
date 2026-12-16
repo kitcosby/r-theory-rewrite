@@ -79,6 +79,16 @@ reports and close only as their criteria state.
   `book24/`). The deliberate-exclusion-or-extension decision itself
   remains Kit's; this note records only that the underlying facts were
   re-verified from the tree on 2026-12-10.
+- **Status note (2026-12-16):** The decision the 2026-12-10 note waited
+  on has been made: Kit ruled on 2026-12-15 to extend the sweep range
+  to book0–book24 (recorded in `scanner/scan.log`, 2026-12-15 06:12 PT
+  entry; pointer jump commit `e4d1e04`, book20 swept clean in
+  `2176ba2`, pointer now `{"next": 21}`). This branch
+  (`fix/scanner-readme-range-20261216`, commit `cb7dec5`) records that
+  decision in `scanner/README.md` per the closure criteria. DOC-003
+  stays OPEN until this branch is pushed and merged/published — the
+  live `site-dist` README still carries the old book0 -> book19 line
+  as of this note.
 
 ### DOC-004 — Research index / calibration pages lag behind later Appendix P results
 - **Classification:** Documentation consistency
