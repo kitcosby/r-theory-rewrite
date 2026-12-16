@@ -1,6 +1,11 @@
 # Police scanner
 
-One book per sweep, book0 -> book19, then wraps to book0.
+One book per sweep, book0 -> book24, then wraps to book0.
+Range extended from book0–book19 by Kit's ruling on 2026-12-15 (recorded in
+scan.log, 2026-12-15 06:12 PT entry): the pointer jumped to book20 so books
+20–24 receive their first pass first, then the rotation wraps to book0 and
+books 8–19 resume after the wrap. This note is the published range decision
+cited by ISSUE_LOG DOC-003.
 State: pointer.json {"next": N}. Log: scan.log (one line per sweep).
 Runs via the `rewrite-polish-scanner` daily cron; each run reviews bookN only,
 fixes polish-level issues, pushes under the standing approval, and advances the pointer.
@@ -32,3 +37,13 @@ workspace: record the checkout repository and branch, working directory,
 remote/push target, and the run's source revision. Until then, report the
 branch authority and sync cadence as **unverified**. No scanner behavior or
 schedule is changed by this note.
+
+## Update (observed 2026-12-16)
+
+Since the observation above, every scanner commit has landed on `site-dist`
+in this checkout: `0cb1cfc` (book7 polish, 2026-12-15), `e4d1e04` (pointer
+jump to book20, Kit ruling), and `2176ba2` (book20 polish, 2026-12-16), and
+`scanner/pointer.json` here reads `{"next": 21}`. This establishes site-dist
+as the branch the scanner's bookkeeping actually lands on in practice; the
+registered cron definition itself has still not been inspected, so the
+push-target question above stays open at that level.
