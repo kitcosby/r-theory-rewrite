@@ -42,8 +42,9 @@ schedule is changed by this note.
 
 Since the observation above, every scanner commit has landed on `site-dist`
 in this checkout: `0cb1cfc` (book7 polish, 2026-12-15), `e4d1e04` (pointer
-jump to book20, Kit ruling), and `2176ba2` (book20 polish, 2026-12-16), and
-`scanner/pointer.json` here reads `{"next": 21}`. This establishes site-dist
+jump to book20, Kit ruling), `2176ba2` (book20 polish, 2026-12-16), and
+`e9b91ac` (book21 polish, clean, 2026-12-17), and `scanner/pointer.json` on
+live `site-dist` now reads `{"next": 22}` (verified 2026-12-17). This establishes site-dist
 as the branch the scanner's bookkeeping actually lands on in practice; the
 registered cron definition itself has still not been inspected, so the
 push-target question above stays open at that level.
