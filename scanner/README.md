@@ -47,3 +47,24 @@ jump to book20, Kit ruling), and `2176ba2` (book20 polish, 2026-12-16), and
 as the branch the scanner's bookkeeping actually lands on in practice; the
 registered cron definition itself has still not been inspected, so the
 push-target question above stays open at that level.
+
+## Cron definition verified (2026-12-16)
+
+The registered `rewrite-polish-scanner` cron definition was inspected
+directly on 2026-12-16. It resolves the questions left open above:
+
+- Checkout / working directory: `/home/hatch/workspace/r-theory-rewrite`
+  (this repository), working branch `site-dist`.
+- Each run stages `bookN/index.html` (if changed), `scanner/scan.log`,
+  and `scanner/pointer.json` together, commits as
+  "Scanner polish: bookN (...)", and pushes with
+  `git push origin site-dist`.
+- Verification is `git ls-remote origin refs/heads/site-dist` against the
+  local HEAD (never `origin` HEAD, which is `main`).
+- Cadence: daily at 03:47 in the user's timezone; the pointer advances
+  as `{"next": (N+1) % 25}`, matching the book0–book24 range above.
+
+So `site-dist` in this checkout is the scanner's authoritative branch and
+state of record; `main`'s older pointer/log are a stale snapshot, not a
+competing authority. No scanner behavior or schedule was changed by this
+note — it records the definition as registered.
