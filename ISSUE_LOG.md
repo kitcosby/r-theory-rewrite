@@ -83,8 +83,9 @@ reports and close only as their criteria state.
   on has been made: Kit ruled on 2026-12-15 to extend the sweep range
   to book0–book24 (recorded in `scanner/scan.log`, 2026-12-15 06:12 PT
   entry; pointer jump commit `e4d1e04`, book20 swept clean in
-  `2176ba2`, book21 swept clean in `e9b91ac` (2026-12-17), pointer
-  now `{"next": 22}`). This branch
+  `2176ba2`, book21 swept clean in `e9b91ac` (2026-12-17), book22
+  swept clean in `98717dd` (2026-12-18), pointer
+  now `{"next": 23}`). This branch
   (`fix/scanner-readme-range-20261216`, commit `cb7dec5`) records that
   decision in `scanner/README.md` per the closure criteria. DOC-003
   stays OPEN until this branch is pushed and merged/published — the
