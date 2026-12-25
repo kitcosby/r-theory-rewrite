@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-10-01T03:31:05+00:00",
+  "generated": "2026-12-25T14:18:21+00:00",
   "sources": [
    "~/workspace/wolfram/theorem_ledger.md"
   ],
@@ -382,7 +382,7 @@
    "id": "b4-book-4-5-spot-003",
    "book": 4,
    "section": "Book 4/5 spot-checks (CHECKED numeric)",
-   "claim": "tetrahedral volume = √(det G3) = r³/√2",
+   "claim": "tetrahedron volume = √(det G3)/6 = r³/(6√2) (parallelepiped/Gram volume √(det G3) = r³/√2)",
    "ledger_status": "PROVED",
    "site_code": "SC",
    "basis": "exact ✓",
