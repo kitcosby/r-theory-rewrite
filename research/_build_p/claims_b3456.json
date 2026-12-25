@@ -163,7 +163,7 @@
   "id": "b4-book-4-5-spot-003",
   "book": 4,
   "section": "Book 4/5 spot-checks (CHECKED numeric)",
-  "claim": "tetrahedral volume = \u221a(det G3) = r\u00b3/\u221a2",
+  "claim": "tetrahedron volume = \u221a(det G3)/6 = r\u00b3/(6\u221a2) (parallelepiped/Gram volume \u221a(det G3) = r\u00b3/\u221a2)",
   "ledger_status": "PROVED",
   "site_code": "SC",
   "basis": "exact \u2713",
