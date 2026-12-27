@@ -29,7 +29,7 @@ b5-book-5-axiom-zero-001 | CP | PROVED | 2n = n(n−1)/2 ⟺ n=5 (positive integ
 b5-book-4-5-spot-001 | SC | PROVED | Iι² = −I₁₀ for Iι(u,v)=(−ι⁻¹v,ιu)
 b4-book-4-5-spot-001 | SC | PROVED | G2⁻¹ = (1/r²)[[4/3,−2/3],[−2/3,4/3]]
 b4-book-4-5-spot-002 | SC | PROVED | G3⁻¹ = (1/r²)[[3/2,−1/2,−1/2],…]
-b4-book-4-5-spot-003 | SC | PROVED | tetrahedral volume = √(det G3) = r³/√2
+b4-book-4-5-spot-003 | SC | PROVED | tetrahedron volume = √(det G3)/6 = r³/(6√2) (parallelepiped/Gram volume √(det G3) = r³/√2)
 b6-book-6-local-symmetry-001 | CP | PROVED | C(n,4)=n has unique integer solution n=5 for n≥4:
 b6-book-6-local-symmetry-002 | NC | CHECKED | Regular-simplex Gram spectrum/determinant (see §5 above):
 b2-riccati-differential-integral-asymptotic-001 | SC | PROVED | T1 envelope srx′=−srx|csc x|, sxp′=+sxp|csc x|:
