@@ -72,12 +72,22 @@ parts.append(p7_intro)
 p7a = read("frag-P-7a.html")
 p7b = read("frag-P-7b.html")
 p7_ids = set(re.findall(r'id="([^"]+)"', p7a + p7b))
-# every registry claim must have an anchor
+# every P-7-mapped registry claim must have an anchor (scope note below)
 import json
 reg = json.load(open(os.path.join(ROOT, "status_registry.json")))
-for c in reg["claims"]:
-    if f"P-7-{c['id']}" not in p7_ids:
-        errors.append(f"P-7: missing anchor for registry claim {c['id']}")
+# P-7 covers only the claims the derivations registry maps to Appendix P
+# anchors (Books 2-6 audit claims). Cross-book "x-" claims (book=None in
+# status_registry.json) have no derivations-registry mapping and no P-7
+# entry by design -- sync_status.py renders no derivation link for them.
+# Requiring anchors for them made assembly fail on 109 out-of-scope claims.
+derivs = json.load(open(os.path.join(ROOT, "derivations_registry.json")))
+mapped = derivs.get("claims", {})
+for cid, anchor in sorted(mapped.items()):
+    if anchor not in p7_ids:
+        errors.append(f"P-7: missing anchor for mapped registry claim {cid} (#{anchor})")
+unmapped = [c["id"] for c in reg["claims"] if c["id"] not in mapped]
+print(f"P-7 scope: {len(mapped)} mapped claims checked; "
+      f"{len(unmapped)} registry claims have no P-7 entry (out of scope)")
 
 
 def split_by_book(*texts):
